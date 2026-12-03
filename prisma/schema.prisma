@@ -57,6 +57,7 @@ model Company {
   accounts  Account[]
   documents Document[]
 
+  closeTicks CloseTick[]
   @@index([holdingId])
 }
 
@@ -301,6 +302,7 @@ model User {
   documentsUploaded    Document[]
   importLogs           ImportLog[]
   importCoverages      ImportCoverage[]
+  closeTicks     CloseTick[]
 }
 
 // Acesso de um usuário a um HOLDING (empresas e contas herdam do holding)
@@ -450,4 +452,36 @@ model ImportCoverage {
   createdAt   DateTime   @default(now())
 
   @@index([accountId])
+}
+
+/// Calendário de fechamento (dono, 2026-12-03): os passos do fechamento de cada mês, com o dia do mês SEGUINTE em
+/// que vencem. Passo automático (auto) = o sistema marca sozinho pelos dados (mesmas regras do Control e do
+/// Fechamento Meta); passo manual (auto null) = um admin marca (CloseTick). Dias e passos manuais: o superadmin muda
+/// na própria tela. Apagar passo manual = active false (as marcações antigas ficam).
+model CloseStep {
+  id        String      @id @default(cuid())
+  name      String
+  auto      String?     @unique // "importacao" | "codigos_meta" | "pdfs_meta" | "categorizacao"; null = manual
+  info      String? // "comprovantes": a célula do passo manual mostra "X de Y com comprovante"
+  dueDay    Int // dia do mês seguinte em que vence (1–31; mês mais curto = último dia)
+  position  Int
+  active    Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  ticks     CloseTick[]
+}
+
+/// Marcação de um passo manual numa empresa, num mês (quem e quando; desfazer apaga a linha).
+model CloseTick {
+  id        String    @id @default(cuid())
+  stepId    String
+  step      CloseStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  month     String // "AAAA-MM" — o mês que está sendo fechado
+  userId    String?
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime  @default(now())
+
+  @@unique([stepId, companyId, month])
+  @@index([companyId, month])
 }

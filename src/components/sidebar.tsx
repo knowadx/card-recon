@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Building2, Landmark, Tag, ArrowLeftRight, CheckSquare, BarChart2, Settings, X, Target, DollarSign, TrendingUp, ChevronLeft, ChevronRight, LineChart, Users, LogOut, KeyRound, Layers, Workflow, ListChecks, FolderOpen, Files, Menu } from "lucide-react";
+import { LayoutDashboard, Building2, Landmark, Tag, ArrowLeftRight, CheckSquare, BarChart2, Settings, X, Target, DollarSign, TrendingUp, ChevronLeft, ChevronRight, LineChart, Users, LogOut, KeyRound, Layers, Workflow, ListChecks, FolderOpen, Files, Menu, CalendarCheck } from "lucide-react";
 
 const mainNav = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -14,6 +14,8 @@ const mainNav = [
   { href: "/documents", label: "Documentos", icon: FolderOpen },
   { href: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { href: "/control", label: "Control", icon: CheckSquare },
+  // Calendário de fechamento (dono, 2026-12-03): só admins e superadmin, como o Control; o selo vermelho = passos atrasados
+  { href: "/calendario", label: "Calendário", icon: CalendarCheck },
   { href: "/plan", label: "Planning", icon: Target },
   { href: "/pl", label: "P&L", icon: TrendingUp },
   { href: "/analytics", label: "Analytics", icon: LineChart },
@@ -40,20 +42,31 @@ export function Sidebar() {
 
   // documentos vencidos + vencendo (selo no menu; muda de página → recarrega)
   const [docAlerts, setDocAlerts] = useState(0);
+  // passos do calendário de fechamento que já passaram do dia e não estão feitos (só admins; o resto recebe 0)
+  const [atrasos, setAtrasos] = useState(0);
 
   // Papel e selo: conferidos a cada troca de página. Falha momentânea (ex.: o app reiniciando num
   // deploy) NÃO apaga o que já se sabia — senão o "Control" sumia até recarregar a página.
   useEffect(() => {
     fetch("/api/me").then((r) => (r.ok ? r.json() : null)).then((me) => { if (me?.role) setCanSeeControl(me.role === "superadmin" || me.role === "admin"); }).catch(() => {});
     fetch("/api/documents?status=alerta").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.documents) setDocAlerts(d.documents.length); }).catch(() => {});
+    fetch("/api/calendario/atrasos").then((r) => (r.ok ? r.json() : null)).then((d) => { if (typeof d?.atrasados === "number") setAtrasos(d.atrasados); }).catch(() => {});
   }, [pathname]);
   useEffect(() => {
     const onAlertas = (e: Event) => setDocAlerts((e as CustomEvent<number>).detail);
+    const onAtrasos = (e: Event) => setAtrasos((e as CustomEvent<number>).detail);
     window.addEventListener("documentos:alertas", onAlertas);
-    return () => window.removeEventListener("documentos:alertas", onAlertas);
+    window.addEventListener("calendario:atrasos", onAtrasos);
+    return () => { window.removeEventListener("documentos:alertas", onAlertas); window.removeEventListener("calendario:atrasos", onAtrasos); };
   }, []);
 
-  const nav = mainNav.filter(({ href }) => href !== "/control" || canSeeControl);
+  const nav = mainNav.filter(({ href }) => (href !== "/control" && href !== "/calendario") || canSeeControl);
+  /** Selo vermelho por item do menu: quantidade e o que ela conta. */
+  const selo: Record<string, { n: number; title: string }> = {
+    "/documents": { n: docAlerts, title: "documentos vencidos ou vencendo" },
+    "/calendario": { n: canSeeControl ? atrasos : 0, title: "passos do fechamento atrasados" },
+  };
+  const algumSelo = Object.values(selo).some((x) => x.n > 0);
 
   const isSettingsActive = settingsNav.some(({ href }) => pathname === href || pathname.startsWith(href + "/"));
 
@@ -88,11 +101,11 @@ export function Sidebar() {
       >
         <span className="relative shrink-0">
           <Icon className={`w-[17px] h-[17px] ${active ? "text-[#00b9a5]" : "text-[#9ca3af]"}`} />
-          {compacto && href === "/documents" && docAlerts > 0 && <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-500" />}
+          {compacto && (selo[href]?.n ?? 0) > 0 && <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-500" />}
         </span>
         {!compacto && label}
-        {!compacto && href === "/documents" && docAlerts > 0 && (
-          <span title="documentos vencidos ou vencendo" className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-semibold flex items-center justify-center tabular-nums">{docAlerts}</span>
+        {!compacto && (selo[href]?.n ?? 0) > 0 && (
+          <span title={selo[href].title} className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-semibold flex items-center justify-center tabular-nums">{selo[href].n}</span>
         )}
       </Link>
     );
@@ -124,7 +137,7 @@ export function Sidebar() {
     <header className="md:hidden shrink-0 h-12 flex items-center gap-3 px-4 bg-white border-b border-[#e8eaed]">
       <button onClick={() => setMenuAbertoEm(pathname)} aria-label="Abrir o menu" className="relative -ml-1.5 p-1.5 rounded-lg text-[#374151] hover:bg-[#f3f4f6]">
         <Menu className="w-5 h-5" />
-        {docAlerts > 0 && <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500" />}
+        {algumSelo && <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500" />}
       </button>
       <img src="/logo.png" alt="ActiveView" className="w-7 h-7 rounded-lg object-contain shrink-0" />
       <span className="text-[#2d3748] text-[15px] font-semibold tracking-tight">Finance</span>
