@@ -117,13 +117,14 @@ function Icone({ estado }: { estado: Estado }) {
 function Passo({ n: numero, titulo, estado, status, acao, children }: { n: number; titulo: string; estado: Estado; status: React.ReactNode; acao?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="border-b border-[#f3f4f6] last:border-b-0">
-      <div className="flex items-center gap-3 px-5 py-3.5">
+      {/* celular: título + botão numa linha, a situação embaixo; computador: tudo numa linha, como sempre */}
+      <div className="flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-1.5 px-4 md:px-5 py-3.5">
         <Icone estado={estado} />
-        <span className="text-[14px] font-medium text-[#1a202c] w-56 shrink-0">{numero} · {titulo}</span>
-        <span className="flex-1 text-[13px] text-[#6b7280] min-w-0">{status}</span>
+        <span className="flex-1 md:flex-none min-w-0 text-[14px] font-medium text-[#1a202c] md:w-56 md:shrink-0">{numero} · {titulo}</span>
+        <span className="order-last md:order-none basis-full md:basis-auto pl-[30px] md:pl-0 md:flex-1 text-[13px] text-[#6b7280] min-w-0">{status}</span>
         {acao}
       </div>
-      {children && <div className="px-5 pb-4 pl-[52px]">{children}</div>}
+      {children && <div className="px-4 md:px-5 pb-4 md:pl-[52px] overflow-x-auto">{children}</div>}
     </div>
   );
 }
@@ -217,13 +218,13 @@ export default function FechamentoPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      <div className="flex items-start justify-between gap-4 px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-start justify-between gap-4 px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed]">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Fechamento Meta</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">Só as cobranças da Meta: cada uma no extrato do banco × a fatura PDF da Meta.</p>
         </div>
-        <div className="flex items-center gap-2">
-          <select className="h-9 rounded-lg border border-[#e8eaed] bg-white px-2 text-sm" value={company} onChange={(e) => setCompany(e.target.value)}>
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-2">
+          <select className="h-9 max-w-full rounded-lg border border-[#e8eaed] bg-white px-2 text-sm" value={company} onChange={(e) => setCompany(e.target.value)}>
             <option value="">Todas as empresas</option>
             {(data?.companies ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
@@ -236,7 +237,7 @@ export default function FechamentoPage() {
         </div>
       </div>
 
-      <div className="p-8 space-y-5 max-w-5xl">
+      <div className="p-4 md:p-8 space-y-5 max-w-5xl">
         {data?.bloqueado && (
           <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] text-amber-900">
             Ainda não dá pra conferir <strong>{month}</strong>: {data.bloqueado}. Sincronize na aba <Link href="/accounts" className="underline">Accounts</Link> e volte.
@@ -266,7 +267,7 @@ export default function FechamentoPage() {
             status={<>{n(configuradas.length)} conta(s){ateMin ? ` · importadas até ${br(ateMin)}` : ""}{fora.length ? ` · ${fora.length} fora do sync` : ""}</>}
             acao={<button className={btn} onClick={() => alternar("contas")}>{aberto.contas ? "Ocultar contas" : "Ver contas"}</button>}>
             {(aberto.contas || data?.bloqueado) && (
-              <table className="w-full text-[13px]">
+              <table className="w-full min-w-[520px] md:min-w-0 text-[13px]">
                 <thead><tr className="text-left text-[11px] uppercase tracking-wider text-[#9ca3af]"><th className="py-1.5 font-semibold">Conta</th><th className="font-semibold">Importada até</th><th className="font-semibold">Meta no mês</th><th className="font-semibold text-right">Situação</th></tr></thead>
                 <tbody className="divide-y divide-[#f3f4f6]">
                   {contas.map((c) => (
@@ -328,10 +329,10 @@ export default function FechamentoPage() {
         {!data?.bloqueado && (
           <div>
             <p className="text-[13px] font-semibold text-[#374151] mb-2">Importações deste mês</p>
-            <div className="bg-white rounded-xl border border-[#e8eaed] divide-y divide-[#f3f4f6]">
+            <div className="bg-white rounded-xl border border-[#e8eaed] divide-y divide-[#f3f4f6] overflow-x-auto">
               {(data?.importacoes ?? []).length === 0 && <p className="px-5 py-3 text-[13px] text-[#9ca3af]">Nenhuma importação registrada para {month || "este mês"}.</p>}
               {(data?.importacoes ?? []).map((i) => (
-                <div key={i.id} className="flex items-center gap-4 px-5 py-2.5 text-[13px]">
+                <div key={i.id} className="flex min-w-[680px] md:min-w-0 items-center gap-4 px-5 py-2.5 text-[13px]">
                   <span className="w-24 shrink-0 tabular-nums text-[#9ca3af]">{hora(i.quando)}</span>
                   <span className="w-60 shrink-0 text-[#374151] truncate" title={i.arquivo ?? undefined}>{TIPOS[i.tipo] ?? i.tipo}{i.arquivo ? ` · ${i.arquivo}` : ""}</span>
                   <span className="w-28 shrink-0 text-[#6b7280] truncate">{i.quem}</span>
@@ -344,7 +345,7 @@ export default function FechamentoPage() {
 
         {!data?.bloqueado && cartoes.length > 0 && (
           <div className="bg-white rounded-xl border border-[#e8eaed]">
-            <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-[#f3f4f6]">
+            <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-4 md:px-5 py-3 border-b border-[#f3f4f6]">
               <div>
                 <h2 className="text-[14px] font-semibold text-[#1a202c]">Cobranças por cartão</h2>
                 <p className="text-[12px] text-[#9ca3af]">{n(cartoes.length)} cartões · clique num cartão pra ver as transações</p>
@@ -352,7 +353,7 @@ export default function FechamentoPage() {
               <a className={btn} href={qsCobrancas({ formato: "csv" })} download><Download className="w-3.5 h-3.5" />Exportar CSV do mês</a>
             </div>
             <div className="overflow-x-auto">
-            <table className="w-full text-[13px]">
+            <table className="w-full min-w-[640px] md:min-w-0 text-[13px]">
               <thead>
                 <tr className="text-left text-[11px] uppercase tracking-wide text-[#9ca3af]">
                   <th className="pl-5 py-2 font-medium">Cartão</th>

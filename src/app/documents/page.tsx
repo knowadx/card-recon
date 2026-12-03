@@ -148,7 +148,7 @@ export default function DocumentsPage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed]">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Documentos</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">
@@ -160,7 +160,7 @@ export default function DocumentsPage() {
         </Button>
       </div>
 
-      <div className="flex-1 overflow-auto p-8 space-y-5">
+      <div className="flex-1 overflow-auto p-4 md:p-8 space-y-5">
         {(alertas.vencido > 0 || alertas.vencendo > 0) && (
           <div className="flex flex-wrap gap-3">
             {alertas.vencido > 0 && (

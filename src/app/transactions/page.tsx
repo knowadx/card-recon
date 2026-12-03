@@ -374,17 +374,17 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed]">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Transactions</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">
             {visibleTransactions.length > 0 ? `${visibleTransactions.length} transactions` : "No transactions found"}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
           {/* Date range picker */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex flex-wrap items-center gap-1">
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-2">
+            <div className="flex flex-wrap md:flex-nowrap items-center gap-1">
               {[
                 { label: "This month", from: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 1).toISOString().slice(0,10); }, to: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth()+1, 0).toISOString().slice(0,10); } },
                 { label: "Last month", from: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth()-1, 1).toISOString().slice(0,10); }, to: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 0).toISOString().slice(0,10); } },
@@ -433,7 +433,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
       </div>
 
       {/* Direction toggle */}
-      <div className="flex flex-wrap items-center gap-1 px-4 md:px-8 py-2.5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center gap-1 px-4 md:px-8 py-2.5 bg-white border-b border-[#e8eaed]">
         {[
           { value: "all", label: "All" },
           { value: "in", label: "In", activeClass: "border-emerald-400 bg-emerald-50 text-emerald-700" },
@@ -452,7 +452,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
 
       {/* Bulk action bar */}
       {selectedIds.size > 0 && (
-        <div className={`flex flex-wrap items-center gap-3 px-4 md:px-8 py-3 border-b text-[#1a202c] text-[13px] z-20 transition-colors ${bulkBusy ? "bg-[#fff7ed] border-[#fed7aa]" : "bg-[#e6f7f5] border-[#b2e8e2]"}`}>
+        <div className={`flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-8 py-3 border-b text-[#1a202c] text-[13px] z-20 transition-colors ${bulkBusy ? "bg-[#fff7ed] border-[#fed7aa]" : "bg-[#e6f7f5] border-[#b2e8e2]"}`}>
           {bulkBusy && (
             <span className="flex items-center gap-2 font-semibold text-[#b45309]">
               <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#f59e0b] border-t-transparent" />
@@ -522,7 +522,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
       {/* Table */}
       <div className="flex-1 overflow-auto">
         {/* celular: a tabela rola de lado (min-w), sem espremer as colunas (dono, 2026-12-03) */}
-        <table className="w-full min-w-[1180px]">
+        <table className="w-full min-w-[1180px] md:min-w-0">
           <thead className="sticky top-0 bg-white border-b border-[#e8eaed] z-10">
             <tr>
               <th className="px-4 py-3 w-10">

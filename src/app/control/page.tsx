@@ -114,7 +114,7 @@ export default function ControlPage() {
 
   const btn = "h-8 px-3 rounded-lg border border-[#e8eaed] bg-white text-[13px] font-medium text-[#374151] hover:bg-[#f9fafb] disabled:opacity-50";
   // min-w: no celular a linha não espreme — a tabela rola de lado dentro da caixa (dono, 2026-12-03)
-  const grade = "grid min-w-[680px] grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_80px] items-center gap-3";
+  const grade = "grid min-w-[680px] md:min-w-0 grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_80px] items-center gap-3";
   const selo = (fechado: boolean) => fechado
     ? <span className="rounded-md bg-emerald-50 text-emerald-700 font-medium px-2.5 py-0.5 text-[12px]">Fechado</span>
     : <span className="rounded-md bg-amber-50 text-amber-700 font-medium px-2.5 py-0.5 text-[12px]">Aberto</span>;
@@ -194,7 +194,7 @@ export default function ControlPage() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-2">
           <span className="text-[12px] text-[#6b7280]">Sincronizar APIs desde</span>
           <input type="month" className="h-8 rounded-lg border border-[#e8eaed] px-2 text-[13px]" value={desde} onChange={(e) => setDesde(e.target.value)} />
           <button className={btn} onClick={sincronizar} disabled={sincronizando || !desde}>{sincronizando ? "Sincronizando…" : "Sincronizar"}</button>
@@ -257,7 +257,7 @@ export default function ControlPage() {
           {/* faixa dos meses: uma linha por ano */}
           <div ref={faixaRef} className="relative space-y-1.5 overflow-x-auto pb-1">
             {anos.map((ano) => (
-              <div key={ano} className="grid min-w-[640px] grid-cols-[40px_repeat(12,minmax(0,1fr))] gap-1.5 items-stretch">
+              <div key={ano} className="grid min-w-[640px] md:min-w-0 grid-cols-[40px_repeat(12,minmax(0,1fr))] gap-1.5 items-stretch">
                 <span className="self-center text-[12px] text-[#9ca3af]">{ano}</span>
                 {Array.from({ length: 12 }, (_, i) => `${ano}-${String(i + 1).padStart(2, "0")}`).map((m) => {
                   if (!meses.includes(m)) return <span key={m} />;

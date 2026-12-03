@@ -106,7 +106,7 @@ function ChartCard({ chart }: { chart: ChartDef }) {
   const hasRightAxis = (chart.targets ?? []).some(t => t.yAxis === "right");
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e8eaed] p-6">
+    <div className="bg-white rounded-2xl border border-[#e8eaed] p-4 md:p-6">
       <div className="flex items-center gap-2 mb-4">
         <span className="w-3 h-3 rounded-full shrink-0" style={{ background: chart.color }} />
         <h3 className="text-[14px] font-semibold text-[#1a202c]">{chart.name}</h3>
@@ -183,12 +183,13 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed] sticky top-0 z-10">
+      {/* celular: os filtros quebram linha e o cabeçalho não fica preso no topo (comeria a tela); computador: igual */}
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] md:sticky md:top-0 z-10">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Dashboard</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">Consolidated financial overview</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full md:w-auto min-w-0 flex-wrap md:flex-nowrap items-center gap-2">
           {/* USD toggle */}
           <button
             onClick={() => setShowUsd(v => !v)}
@@ -211,7 +212,7 @@ export default function DashboardPage() {
               {companies.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
             </SelectContent>
           </Select>
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-1">
             {[
               { label: "This month", from: () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}`; }, to: () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}`; } },
               { label: "Last month", from: () => { const n = new Date(); const d = new Date(n.getFullYear(), n.getMonth()-1, 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; }, to: () => { const n = new Date(); const d = new Date(n.getFullYear(), n.getMonth()-1, 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; } },
@@ -229,25 +230,25 @@ export default function DashboardPage() {
               );
             })}
           </div>
-          <div className="flex items-center gap-1.5 bg-white border border-[#e8eaed] rounded-lg px-3 h-9">
+          <div className="flex w-full md:w-auto items-center gap-1.5 bg-white border border-[#e8eaed] rounded-lg px-3 h-9">
             <input
               type="month"
               value={fromMonth}
               onChange={e => e.target.value && setFromMonth(e.target.value)}
-              className="text-sm text-[#374151] bg-transparent focus:outline-none"
+              className="min-w-0 flex-1 md:flex-none text-sm text-[#374151] bg-transparent focus:outline-none"
             />
             <span className="text-[#d1d5db]">—</span>
             <input
               type="month"
               value={toMonth}
               onChange={e => e.target.value && setToMonth(e.target.value)}
-              className="text-sm text-[#374151] bg-transparent focus:outline-none"
+              className="min-w-0 flex-1 md:flex-none text-sm text-[#374151] bg-transparent focus:outline-none"
             />
           </div>
         </div>
       </div>
 
-      <div className="p-8 space-y-8">
+      <div className="p-4 md:p-8 space-y-8">
         <DocAlertsPanel />
 
         {/* Metric cards */}
