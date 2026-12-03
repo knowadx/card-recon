@@ -374,17 +374,17 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
       {/* Header */}
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed]">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Transactions</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">
             {visibleTransactions.length > 0 ? `${visibleTransactions.length} transactions` : "No transactions found"}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Date range picker */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1">
               {[
                 { label: "This month", from: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 1).toISOString().slice(0,10); }, to: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth()+1, 0).toISOString().slice(0,10); } },
                 { label: "Last month", from: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth()-1, 1).toISOString().slice(0,10); }, to: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 0).toISOString().slice(0,10); } },
@@ -433,7 +433,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
       </div>
 
       {/* Direction toggle */}
-      <div className="flex items-center gap-1 px-8 py-2.5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap items-center gap-1 px-4 md:px-8 py-2.5 bg-white border-b border-[#e8eaed]">
         {[
           { value: "all", label: "All" },
           { value: "in", label: "In", activeClass: "border-emerald-400 bg-emerald-50 text-emerald-700" },
@@ -452,7 +452,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
 
       {/* Bulk action bar */}
       {selectedIds.size > 0 && (
-        <div className={`flex items-center gap-3 px-8 py-3 border-b text-[#1a202c] text-[13px] z-20 transition-colors ${bulkBusy ? "bg-[#fff7ed] border-[#fed7aa]" : "bg-[#e6f7f5] border-[#b2e8e2]"}`}>
+        <div className={`flex flex-wrap items-center gap-3 px-4 md:px-8 py-3 border-b text-[#1a202c] text-[13px] z-20 transition-colors ${bulkBusy ? "bg-[#fff7ed] border-[#fed7aa]" : "bg-[#e6f7f5] border-[#b2e8e2]"}`}>
           {bulkBusy && (
             <span className="flex items-center gap-2 font-semibold text-[#b45309]">
               <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#f59e0b] border-t-transparent" />
@@ -521,7 +521,8 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
 
       {/* Table */}
       <div className="flex-1 overflow-auto">
-        <table className="w-full">
+        {/* celular: a tabela rola de lado (min-w), sem espremer as colunas (dono, 2026-12-03) */}
+        <table className="w-full min-w-[1180px]">
           <thead className="sticky top-0 bg-white border-b border-[#e8eaed] z-10">
             <tr>
               <th className="px-4 py-3 w-10">
@@ -804,9 +805,10 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
 
       {/* Transaction detail panel */}
       <Dialog open={!!selected} onOpenChange={(v) => { if (!v) setSelected(null); }}>
-        <DialogContent className="!max-w-5xl w-[900px] max-h-[90vh] overflow-y-auto rounded-2xl border-[#e8eaed] shadow-xl">
+        {/* celular: o detalhe ocupa a tela toda; computador: janela de 900 px, como sempre */}
+        <DialogContent className="max-w-full md:!max-w-5xl w-full md:w-[900px] h-[100dvh] md:h-auto max-h-[100dvh] md:max-h-[90vh] overflow-y-auto rounded-none md:rounded-2xl border-[#e8eaed] shadow-xl">
           {selected && (
-            <div className="space-y-6">
+            <div className="space-y-6 min-w-0">
               <div>
                 <DialogTitle className="text-[17px] font-bold text-[#1a202c] leading-tight">{selected.description}</DialogTitle>
                 <div className="flex items-center gap-3 mt-2">
@@ -852,8 +854,8 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
 
                     {splits.map((s, i) => (
                       <div key={i} className="border border-[#e8eaed] rounded-xl p-3 bg-[#fafbfc]">
-                        <div className="flex gap-2 items-end">
-                          <div className="w-24 shrink-0">
+                        <div className="flex flex-wrap md:flex-nowrap gap-2 items-end">
+                          <div className="w-[calc(50%-4px)] md:w-24 shrink-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">
                               Amount{i === 0 && splits.length > 1 && <span className="ml-1 font-normal">(rem.)</span>}
                             </Label>
@@ -867,14 +869,14 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
                               className={`h-8 text-sm rounded-lg border-[#e8eaed] mt-1 tabular-nums ${i === 0 && splits.length > 1 ? "bg-[#f3f4f6] text-[#6b7280] cursor-default" : ""}`}
                             />
                           </div>
-                          <div className="w-36 shrink-0">
+                          <div className="w-[calc(50%-4px)] md:w-36 shrink-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Eff. Date</Label>
                             <input type="date" value={s.accountingDate}
                               onChange={(e) => setSplits(splits.map((x, j) => j === i ? { ...x, accountingDate: e.target.value } : x))}
                               className="mt-1 w-full h-8 px-2 text-sm text-[#374151] bg-white border border-[#e8eaed] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#00b9a5]/30"
                             />
                           </div>
-                          <div className="flex-1 min-w-0">
+                          <div className="w-full md:w-auto md:flex-1 min-w-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Category</Label>
                             <Select value={s.managerialCategoryId || "none"} onValueChange={(v) =>
                               setSplits(splits.map((x, j) => j === i ? { ...x, managerialCategoryId: !v || v === "none" ? "" : v } : x))
@@ -890,7 +892,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
                               </SelectContent>
                             </Select>
                           </div>
-                          <div className="flex-1 min-w-0">
+                          <div className="w-full md:w-auto md:flex-1 min-w-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Operação</Label>
                             <Select value={s.operationId || "none"} onValueChange={(v) =>
                               setSplits(splits.map((x, j) => j === i ? { ...x, operationId: !v || v === "none" ? "" : v } : x))
@@ -906,7 +908,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
                               </SelectContent>
                             </Select>
                           </div>
-                          <div className="flex-1 min-w-0">
+                          <div className="w-full md:w-auto md:flex-1 min-w-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Note</Label>
                             <Input value={s.note} onChange={(e) => setSplits(splits.map((x, j) => j === i ? { ...x, note: e.target.value } : x))}
                               placeholder="Note..." className="h-8 text-sm rounded-lg border-[#e8eaed] mt-1" />
@@ -956,8 +958,8 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
 
                     {accountingSplits.map((s, i) => (
                       <div key={i} className="border border-[#e8eaed] rounded-xl p-3 bg-[#fafbfc]">
-                        <div className="flex gap-2 items-end">
-                          <div className="w-24 shrink-0">
+                        <div className="flex flex-wrap md:flex-nowrap gap-2 items-end">
+                          <div className="w-[calc(50%-4px)] md:w-24 shrink-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Amount</Label>
                             <Input type="text" inputMode="decimal"
                               value={s.amountStr}
@@ -970,14 +972,14 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
                               className="h-8 text-sm rounded-lg border-[#e8eaed] mt-1 tabular-nums"
                             />
                           </div>
-                          <div className="w-36 shrink-0">
+                          <div className="w-[calc(50%-4px)] md:w-36 shrink-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Acc. Date</Label>
                             <input type="date" value={s.accountingDate}
                               onChange={(e) => setAccountingSplits(prev => prev.map((x, j) => j === i ? { ...x, accountingDate: e.target.value } : x))}
                               className="mt-1 w-full h-8 px-2 text-sm text-[#374151] bg-white border border-[#e8eaed] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#00b9a5]/30"
                             />
                           </div>
-                          <div className="flex-1 min-w-0">
+                          <div className="w-full md:w-auto md:flex-1 min-w-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Category</Label>
                             <Select value={s.accountingCategoryId || "none"} onValueChange={(v) =>
                               setAccountingSplits(prev => prev.map((x, j) => j === i ? { ...x, accountingCategoryId: !v || v === "none" ? "" : v } : x))
@@ -993,7 +995,7 @@ const allVisibleSelected = visibleTransactions.length > 0 && visibleTransactions
                               </SelectContent>
                             </Select>
                           </div>
-                          <div className="flex-1 min-w-0">
+                          <div className="w-full md:w-auto md:flex-1 min-w-0">
                             <Label className="text-[11px] font-medium text-[#9ca3af]">Note</Label>
                             <Input value={s.note} onChange={(e) => setAccountingSplits(prev => prev.map((x, j) => j === i ? { ...x, note: e.target.value } : x))}
                               placeholder="Note..." className="h-8 text-sm rounded-lg border-[#e8eaed] mt-1" />

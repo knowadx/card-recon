@@ -127,8 +127,9 @@ export function PainelDaConta({ conta, irmas, empresa, mes, onFechar, onImportou
   const arquivo = conta.bank === "Husky" ? "husky" : conta.bank === "Dolafy" ? "dolafy" : conta.bank === "Payoneer" ? "payoneer" : !temApi && !temOfx ? "csv" : null;
 
   return (
-    <div className="fixed inset-0 bg-black/20 flex items-center justify-center z-50 p-4" onClick={onFechar}>
-      <div className="bg-white rounded-2xl border border-[#e8eaed] shadow-xl max-w-xl w-full max-h-[90vh] overflow-auto p-5 space-y-4" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 bg-black/20 flex items-stretch md:items-center justify-center z-50 p-0 md:p-4" onClick={onFechar}>
+      {/* celular: o painel ocupa a tela toda (dono, 2026-12-03); computador: janela no meio, como sempre */}
+      <div className="bg-white md:rounded-2xl md:border border-[#e8eaed] shadow-xl max-w-xl w-full h-full md:h-auto md:max-h-[90vh] overflow-auto p-4 md:p-5 space-y-4" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-[16px] font-bold text-[#1a202c]">{titulo}{detalhe && <span className="font-normal text-[#6b7280]"> · {detalhe}</span>}</h2>

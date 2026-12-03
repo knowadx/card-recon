@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { INICIO_DOS_FECHAMENTOS, resumoDoMes as resumoDaEmpresa } from "@/lib/mesFechado";
 import { PainelDaConta, rotuloDaConta, type ContaDoControle } from "@/components/control/PainelDaConta";
 
@@ -43,6 +43,13 @@ export default function ControlPage() {
   const [contaId, setContaId] = useState<string | null>(null); // filtro por conta dentro da empresa (dono, 2026-11-13)
   const [mesesAbertos, setMesesAbertos] = useState<Record<string, boolean>>({});
   const [painelMes, setPainelMes] = useState<string | null>(null);
+  // celular: a faixa dos meses rola de lado — abre mostrando o mês escolhido, não janeiro
+  const faixaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const caixa = faixaRef.current;
+    const alvo = caixa?.querySelector<HTMLElement>('[data-ativo="1"]');
+    if (caixa && alvo && caixa.scrollWidth > caixa.clientWidth) caixa.scrollLeft = alvo.offsetLeft - caixa.clientWidth / 2 + alvo.offsetWidth / 2;
+  }, [mesEscolhido, dados, visao]);
 
   const aplicar = useCallback((ok: boolean, d: Dados & { error?: string }) => {
     if (!ok) { setErro(d.error ?? "erro ao carregar"); return; }
@@ -106,7 +113,8 @@ export default function ControlPage() {
   const pendNoMes = linhas.reduce((s, l) => s + l.r.pend, 0);
 
   const btn = "h-8 px-3 rounded-lg border border-[#e8eaed] bg-white text-[13px] font-medium text-[#374151] hover:bg-[#f9fafb] disabled:opacity-50";
-  const grade = "grid grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_80px] items-center gap-3";
+  // min-w: no celular a linha não espreme — a tabela rola de lado dentro da caixa (dono, 2026-12-03)
+  const grade = "grid min-w-[680px] grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_80px] items-center gap-3";
   const selo = (fechado: boolean) => fechado
     ? <span className="rounded-md bg-emerald-50 text-emerald-700 font-medium px-2.5 py-0.5 text-[12px]">Fechado</span>
     : <span className="rounded-md bg-amber-50 text-amber-700 font-medium px-2.5 py-0.5 text-[12px]">Aberto</span>;
@@ -176,7 +184,7 @@ export default function ControlPage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
-      <div className="px-8 py-5 bg-white border-b border-[#e8eaed] flex flex-wrap items-center justify-between gap-4">
+      <div className="px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Controle de importação</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">{visao === "mes" ? "Escolha o mês: o que já foi importado, o que falta categorizar e se o mês está fechado." : "Escolha a empresa: todos os meses dela, um por linha."}</p>
@@ -186,15 +194,15 @@ export default function ControlPage() {
             ))}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-[12px] text-[#6b7280]">Sincronizar APIs desde</span>
           <input type="month" className="h-8 rounded-lg border border-[#e8eaed] px-2 text-[13px]" value={desde} onChange={(e) => setDesde(e.target.value)} />
           <button className={btn} onClick={sincronizar} disabled={sincronizando || !desde}>{sincronizando ? "Sincronizando…" : "Sincronizar"}</button>
         </div>
       </div>
-      {resultadoSync && <div className="px-8 py-2 text-[12.5px] bg-white border-b border-[#e8eaed] text-[#374151]">{resultadoSync}</div>}
+      {resultadoSync && <div className="px-4 md:px-8 py-2 text-[12.5px] bg-white border-b border-[#e8eaed] text-[#374151]">{resultadoSync}</div>}
 
-      <div className="flex-1 overflow-auto p-8">
+      <div className="flex-1 overflow-auto p-4 md:p-8">
         <div className="max-w-5xl space-y-4">
           {visao === "empresa" && empresa && (
             <>
@@ -215,13 +223,13 @@ export default function ControlPage() {
                   ["Sem categoria", n(totalEmp.pend)],
                   ["Com comprovante", `${n(totalEmp.comp)} de ${n(totalEmp.total)}`],
                 ].map(([rotulo, valor]) => (
-                  <div key={rotulo} className="rounded-xl bg-white border border-[#e8eaed] px-4 py-3">
-                    <div className="text-[12.5px] text-[#6b7280]">{rotulo}</div>
-                    <div className="text-[24px] font-semibold text-[#1a202c] tabular-nums">{valor}</div>
+                  <div key={rotulo} className="rounded-xl bg-white border border-[#e8eaed] px-3 md:px-4 py-3">
+                    <div className="text-[12px] md:text-[12.5px] text-[#6b7280]">{rotulo}</div>
+                    <div className="text-[18px] md:text-[24px] font-semibold text-[#1a202c] tabular-nums whitespace-nowrap">{valor}</div>
                   </div>
                 ))}
               </div>
-              <div className="rounded-2xl bg-white border border-[#e8eaed] overflow-hidden text-[13px]">
+              <div className="rounded-2xl bg-white border border-[#e8eaed] overflow-x-auto text-[13px]">
                 <div className={`${grade} px-5 py-2.5 border-b border-[#f3f4f6] text-[12px] text-[#9ca3af]`}>
                   <span className="truncate">{empresa.name}{contaFiltrada ? ` · ${rotuloDaConta(contaFiltrada, empresa.name).titulo}` : ""}</span><span>Importação</span><span>Categorização</span><span>Comprovantes</span><span className="text-right">Mês</span>
                 </div>
@@ -247,9 +255,9 @@ export default function ControlPage() {
           )}
           {visao === "mes" && <>
           {/* faixa dos meses: uma linha por ano */}
-          <div className="space-y-1.5">
+          <div ref={faixaRef} className="relative space-y-1.5 overflow-x-auto pb-1">
             {anos.map((ano) => (
-              <div key={ano} className="grid grid-cols-[40px_repeat(12,minmax(0,1fr))] gap-1.5 items-stretch">
+              <div key={ano} className="grid min-w-[640px] grid-cols-[40px_repeat(12,minmax(0,1fr))] gap-1.5 items-stretch">
                 <span className="self-center text-[12px] text-[#9ca3af]">{ano}</span>
                 {Array.from({ length: 12 }, (_, i) => `${ano}-${String(i + 1).padStart(2, "0")}`).map((m) => {
                   if (!meses.includes(m)) return <span key={m} />;
@@ -257,7 +265,7 @@ export default function ControlPage() {
                   const f = rs.filter(({ r }) => r.fechado).length;
                   const ativo = m === mes;
                   return (
-                    <button key={m} onClick={() => setMesEscolhido(m)}
+                    <button key={m} onClick={() => setMesEscolhido(m)} data-ativo={ativo ? "1" : undefined}
                       className={`rounded-lg bg-white px-1 py-1.5 text-center text-[12px] leading-tight ${ativo ? "border-2 border-[#00b9a5]" : "border border-[#e8eaed] hover:border-[#cbd5e1]"}`}>
                       <div className={`font-medium ${ativo ? "text-[#1a202c]" : "text-[#4b5563]"}`}>{MESES[+m.slice(5, 7) - 1]}</div>
                       {m === atual ? <div className="text-[11px] text-[#9ca3af]">agora</div>
@@ -278,15 +286,15 @@ export default function ControlPage() {
               ["Contas importadas", `${importadasNoMes} de ${contasNoMes}`],
               ["Sem categoria", n(pendNoMes)],
             ].map(([rotulo, valor]) => (
-              <div key={rotulo} className="rounded-xl bg-white border border-[#e8eaed] px-4 py-3">
-                <div className="text-[12.5px] text-[#6b7280]">{rotulo}</div>
-                <div className="text-[24px] font-semibold text-[#1a202c] tabular-nums">{valor}</div>
+              <div key={rotulo} className="rounded-xl bg-white border border-[#e8eaed] px-3 md:px-4 py-3">
+                <div className="text-[12px] md:text-[12.5px] text-[#6b7280]">{rotulo}</div>
+                <div className="text-[18px] md:text-[24px] font-semibold text-[#1a202c] tabular-nums whitespace-nowrap">{valor}</div>
               </div>
             ))}
           </div>
 
           {/* empresas do mês */}
-          <div className="rounded-2xl bg-white border border-[#e8eaed] overflow-hidden text-[13px]">
+          <div className="rounded-2xl bg-white border border-[#e8eaed] overflow-x-auto text-[13px]">
             <div className={`${grade} px-5 py-2.5 border-b border-[#f3f4f6] text-[12px] text-[#9ca3af]`}>
               <span>{nomeMes}{mes === atual ? " · em andamento" : ""}</span><span>Importação</span><span>Categorização</span><span>Comprovantes</span><span className="text-right">Mês</span>
             </div>
