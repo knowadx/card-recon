@@ -148,7 +148,7 @@ export default function UsersPage() {
       </section>
 
       <section className="rounded-lg border border-slate-200 bg-white p-4 overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full min-w-[640px] md:min-w-0 text-sm">
           <thead className="text-left text-xs uppercase text-slate-500">
             <tr><th className="py-1">Email</th><th>Papel</th><th>Holdings</th><th>Operações</th><th>Ativo</th><th></th></tr>
           </thead>

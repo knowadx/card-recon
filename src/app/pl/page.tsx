@@ -91,12 +91,12 @@ export default function PlPage() {
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
       {/* Header */}
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed] sticky top-0 z-10">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] md:sticky md:top-0 z-10 gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">P&L</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">Monthly revenue and expenses in USD</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-2">
           <Select value={holdingId} onValueChange={v => setHoldingId(v ?? "all")}>
             <SelectTrigger className="h-9 text-sm w-40 bg-white border-[#e8eaed] rounded-lg">
               <span className="flex-1 text-left text-sm truncate">
@@ -147,7 +147,7 @@ export default function PlPage() {
             <div className="w-5 h-5 border-2 border-[#00b9a5] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : (
-          <table className="w-full border-collapse text-sm">
+          <table className="w-full min-w-[720px] md:min-w-0 border-collapse text-sm">
             <thead className="sticky top-0 bg-white border-b border-[#e8eaed] z-10">
               <tr>
                 <th className="text-left px-6 py-3 text-[12px] font-semibold text-[#9ca3af] uppercase tracking-wider min-w-[220px] w-[220px]">Category</th>

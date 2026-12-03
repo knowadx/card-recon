@@ -101,12 +101,12 @@ export default function ExchangeRatesPage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Exchange Rates</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">Monthly USD rates for multi-currency reporting</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
           <input type="month" value={from} onChange={e => setFrom(e.target.value)}
             className="h-9 text-sm border border-[#e8eaed] rounded-lg px-3 bg-white text-[#374151] focus:outline-none focus:ring-2 focus:ring-[#00b9a5]/30" />
           <span className="text-[#9ca3af] text-sm">→</span>
@@ -136,7 +136,7 @@ export default function ExchangeRatesPage() {
         const missing = currencies.flatMap(c => months.filter(m => !cells[`${c}:${m}`]));
         if (missing.length === 0) return null;
         return (
-          <div className="px-8 py-2 bg-amber-50 border-b border-amber-100 text-[13px] text-amber-700 flex items-center gap-2">
+          <div className="px-4 md:px-8 py-2 bg-amber-50 border-b border-amber-100 text-[13px] text-amber-700 flex items-center gap-2">
             <span className="font-semibold">{missing.length} missing</span>
             <span className="text-amber-500">— some months have no exchange rate. Reports will fall back to original currency.</span>
           </div>
@@ -144,13 +144,13 @@ export default function ExchangeRatesPage() {
       })()}
 
       {fetchResult && (
-        <div className="px-8 py-2 bg-emerald-50 border-b border-emerald-100 text-[13px] text-emerald-700">
+        <div className="px-4 md:px-8 py-2 bg-emerald-50 border-b border-emerald-100 text-[13px] text-emerald-700">
           {fetchResult}
         </div>
       )}
 
       <div className="flex-1 overflow-auto">
-        <table className="w-full border-collapse text-sm">
+        <table className="w-full min-w-[640px] md:min-w-0 border-collapse text-sm">
           <thead className="sticky top-0 bg-white border-b border-[#e8eaed] z-10">
             <tr>
               <th className="text-left px-6 py-3 text-[12px] font-semibold text-[#9ca3af] uppercase tracking-wider w-28">Currency</th>

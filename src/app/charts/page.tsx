@@ -218,7 +218,7 @@ export default function ChartsPage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Charts</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">Configure dashboard charts</p>
@@ -233,7 +233,7 @@ export default function ChartsPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto p-8 space-y-8">
+      <div className="flex-1 overflow-auto p-4 md:p-8 space-y-8">
         {/* Charts list */}
         {charts.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-48 text-[#9ca3af]">

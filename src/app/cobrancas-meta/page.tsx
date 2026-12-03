@@ -81,15 +81,15 @@ export default function CobrancasMetaPage() {
 
   return (
     <div className="flex flex-col gap-5 p-2">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap md:flex-nowrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold">Cobranças Meta</h1>
           <p className="text-sm text-slate-500 max-w-xl">
             As cobranças que o <strong>Meta reporta</strong> das contas que você controla. Para cada uma, mostra se há <strong>PDF salvo</strong> (cruzando pelo ID da transação) e o <strong>código facebk</strong>. Dado bruto do Meta — <strong>não</strong> cruza com o banco (isso é a Checagem).
           </p>
         </div>
-        <div className="flex flex-col items-end gap-1 shrink-0">
-          <div className="flex items-end gap-2 rounded-lg border border-slate-200 bg-white p-2">
+        <div className="flex flex-col items-start md:items-end gap-1 w-full md:w-auto md:shrink-0">
+          <div className="flex flex-wrap md:flex-nowrap items-end gap-2 rounded-lg border border-slate-200 bg-white p-2">
             <label className="flex flex-col gap-1 text-xs text-slate-500">início<input type="date" className={input} value={syncFrom} onChange={(e) => applyPeriod(e.target.value, syncTo)} /></label>
             <label className="flex flex-col gap-1 text-xs text-slate-500">fim (vazio = hoje)<input type="date" className={input} value={syncTo} onChange={(e) => applyPeriod(syncFrom, e.target.value)} /></label>
             <span className="w-px self-stretch bg-slate-200 mx-1" />
@@ -138,7 +138,7 @@ export default function CobrancasMetaPage() {
             <section className="flex flex-col gap-2">
               <h2 className="text-sm font-semibold text-slate-700">Resumo por BM {fMonth ? `· ${fMonth}` : ""}{fPdf === "sem" ? " · sem fatura 🔴" : fPdf === "com" ? " · com fatura ✅" : ""}</h2>
               <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-                <table className="w-full text-sm">
+                <table className="w-full min-w-[720px] md:min-w-0 text-sm">
                   <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
                     <tr>
                       <th className="px-3 py-2">BM</th>
@@ -172,7 +172,7 @@ export default function CobrancasMetaPage() {
           )}
 
           <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-            <table className="w-full text-sm">
+            <table className="w-full min-w-[720px] md:min-w-0 text-sm">
               <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-3 py-2">Data</th>

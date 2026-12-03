@@ -140,25 +140,25 @@ export default function PlanPage() {
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
       {/* Header */}
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Planning</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">Enter monthly target values for each chart series</p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 bg-white border border-[#e8eaed] rounded-lg px-3 h-9">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
+          <div className="flex w-full md:w-auto items-center gap-1.5 bg-white border border-[#e8eaed] rounded-lg px-3 h-9">
             <input
               type="month"
               value={from}
               onChange={e => e.target.value && setFrom(e.target.value)}
-              className="text-sm text-[#374151] bg-transparent focus:outline-none"
+              className="min-w-0 flex-1 md:flex-none text-sm text-[#374151] bg-transparent focus:outline-none"
             />
             <span className="text-[#d1d5db]">—</span>
             <input
               type="month"
               value={to}
               onChange={e => e.target.value && setTo(e.target.value)}
-              className="text-sm text-[#374151] bg-transparent focus:outline-none"
+              className="min-w-0 flex-1 md:flex-none text-sm text-[#374151] bg-transparent focus:outline-none"
             />
           </div>
           <button
@@ -186,7 +186,7 @@ export default function PlanPage() {
             <p className="text-[12px] mt-1">Go to Charts and add reference series to your charts first.</p>
           </div>
         ) : (
-          <table className="w-full border-collapse text-sm">
+          <table className="w-full min-w-[720px] md:min-w-0 border-collapse text-sm">
             <thead className="sticky top-0 bg-white border-b border-[#e8eaed] z-10">
               <tr>
                 <th className="text-left px-6 py-3 text-[12px] font-semibold text-[#9ca3af] uppercase tracking-wider w-64 min-w-[256px]">Series</th>

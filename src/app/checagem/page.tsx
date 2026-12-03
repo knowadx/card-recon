@@ -63,15 +63,15 @@ export default function ChecagemPage() {
 
   return (
     <div className="flex flex-col gap-5 p-2">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap md:flex-nowrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold">Checagem de vazamento (Meta)</h1>
           <p className="text-sm text-slate-500 max-w-xl">
             Toda cobrança Meta no <strong>extrato</strong> precisa ter <strong>código facebk</strong> e <strong>PDF salvo</strong>. Sem PDF = <strong className="text-red-600">possível vazamento</strong>. As cobranças do Meta ficam na aba <strong>Cobranças Meta</strong>.
           </p>
         </div>
-        <div className="flex flex-col items-end gap-1 shrink-0">
-          <div className="flex items-end gap-2 rounded-lg border border-slate-200 bg-white p-2">
+        <div className="flex flex-col items-start md:items-end gap-1 w-full md:w-auto md:shrink-0">
+          <div className="flex flex-wrap md:flex-nowrap items-end gap-2 rounded-lg border border-slate-200 bg-white p-2">
             <label className="flex flex-col gap-1 text-xs text-slate-500">início
               <input type="date" className={input} value={syncFrom} onChange={(e) => applyPeriod(e.target.value, syncTo)} /></label>
             <label className="flex flex-col gap-1 text-xs text-slate-500">fim (vazio = hoje)
@@ -117,7 +117,7 @@ export default function ChecagemPage() {
           <section className="flex flex-col gap-2">
             <h2 className="text-sm font-semibold text-slate-700">Por mês (cobranças Meta no extrato)</h2>
             <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-              <table className="w-full text-sm">
+              <table className="w-full min-w-[560px] md:min-w-0 text-sm">
                 <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
                   <tr>
                     <th className="px-3 py-2">Mês</th>
@@ -147,7 +147,7 @@ export default function ChecagemPage() {
             <section className="flex flex-col gap-2">
               <h2 className="text-sm font-semibold text-slate-700">🔴 Sem fatura — por cartão</h2>
               <div className="overflow-x-auto rounded-lg border border-red-200 bg-white">
-                <table className="w-full text-sm">
+                <table className="w-full min-w-[560px] md:min-w-0 text-sm">
                   <thead className="bg-red-50 text-left text-xs uppercase text-red-700">
                     <tr>
                       <th className="px-3 py-2">Cartão</th>

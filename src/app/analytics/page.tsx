@@ -98,7 +98,7 @@ export default function AnalyticsPage() {
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
       {/* Header */}
-      <div className="px-8 py-5 bg-white border-b border-[#e8eaed] flex items-center gap-4 flex-wrap">
+      <div className="px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] flex items-center gap-4 flex-wrap">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Analytics</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">Cost evolution by transaction name</p>
@@ -139,7 +139,7 @@ export default function AnalyticsPage() {
             )}
           </div>
           {/* Presets */}
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-1">
             {presets.map(({ label, from: f, to: t }) => {
               const isActive = from === f() && to === t();
               return (
@@ -151,17 +151,17 @@ export default function AnalyticsPage() {
             })}
           </div>
           {/* Date range */}
-          <div className="flex items-center gap-1.5 bg-white border border-[#e8eaed] rounded-lg px-3 h-9">
+          <div className="flex w-full md:w-auto items-center gap-1.5 bg-white border border-[#e8eaed] rounded-lg px-3 h-9">
             <input type="month" value={from} onChange={e => e.target.value && setFrom(e.target.value)}
-              className="text-sm text-[#374151] bg-transparent focus:outline-none" />
+              className="min-w-0 flex-1 md:flex-none text-sm text-[#374151] bg-transparent focus:outline-none" />
             <span className="text-[#d1d5db]">—</span>
             <input type="month" value={to} onChange={e => e.target.value && setTo(e.target.value)}
-              className="text-sm text-[#374151] bg-transparent focus:outline-none" />
+              className="min-w-0 flex-1 md:flex-none text-sm text-[#374151] bg-transparent focus:outline-none" />
           </div>
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto p-8 space-y-6">
+      <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
         {loading && (
           <div className="flex items-center justify-center py-20">
             <div className="w-5 h-5 border-2 border-[#00b9a5] border-t-transparent rounded-full animate-spin" />

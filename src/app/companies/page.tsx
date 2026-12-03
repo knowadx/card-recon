@@ -39,7 +39,7 @@ export default function CompaniesPage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Companies</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">{companies.length} empresa{companies.length !== 1 ? "s" : ""} cadastrada{companies.length !== 1 ? "s" : ""}</p>
@@ -52,7 +52,7 @@ export default function CompaniesPage() {
         </Button>
       </div>
 
-      <div className="flex-1 overflow-auto p-8">
+      <div className="flex-1 overflow-auto p-4 md:p-8">
         {companies.length === 0 ? (
           <div className="bg-white rounded-2xl border border-[#e8eaed] p-16 text-center">
             <p className="text-[#9ca3af] text-sm">No companies found.</p>

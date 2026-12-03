@@ -94,12 +94,12 @@ const save = async () => {
 
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Bank Accounts</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">{accounts.length} accounts registered</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
           {revolutConnected === true && (
             <span className="inline-flex items-center gap-1.5 text-[12px] text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-lg font-medium border border-emerald-200">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Revolut conectado
@@ -124,7 +124,7 @@ const save = async () => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto p-8 space-y-6">
+      <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
         <div className="rounded-xl border border-[#e8eaed] bg-white px-4 py-2.5 text-[13px] text-[#4b5563]">
           Aqui ficam o cadastro e a conexão das contas (token, conectar Revolut e BTG). <a href="/control" className="text-[#00a896] hover:underline">Importar e sincronizar ficam no Controle de importação</a> — clique na conta lá.
         </div>
@@ -140,8 +140,8 @@ const save = async () => {
               <h2 className="text-[14px] font-semibold text-[#374151]">{company.name}</h2>
               <span className="text-[12px] text-[#9ca3af]">{accs.length} account{accs.length !== 1 ? "s" : ""}</span>
             </div>
-            <div className="bg-white rounded-2xl border border-[#e8eaed] overflow-hidden">
-              <table className="w-full">
+            <div className="bg-white rounded-2xl border border-[#e8eaed] overflow-x-auto">
+              <table className="w-full min-w-[720px] md:min-w-0">
                 <thead>
                   <tr className="border-b border-[#f3f4f6] bg-[#fafbfc]">
                     <th className="text-left px-5 py-3.5 text-[12px] font-semibold text-[#9ca3af] uppercase tracking-wider">Account</th>

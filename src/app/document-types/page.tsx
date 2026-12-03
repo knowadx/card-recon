@@ -57,7 +57,7 @@ export default function DocumentTypesPage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#f8fafc]">
-      <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#e8eaed]">
+      <div className="flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-5 bg-white border-b border-[#e8eaed] gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#1a202c]">Tipos de documento</h1>
           <p className="text-[13px] text-[#6b7280] mt-0.5">
@@ -71,7 +71,7 @@ export default function DocumentTypesPage() {
         )}
       </div>
 
-      <div className="flex-1 overflow-auto p-8 space-y-6">
+      <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
         <div className="bg-white rounded-2xl border border-[#e8eaed] p-5 flex flex-wrap items-center gap-3">
           <span className="text-[14px] font-medium text-[#1a202c]">Avisar sobre vencimento</span>
           <Input type="number" min={0} max={365} value={dias} disabled={!isManager} onChange={(e) => { setDias(e.target.value); setDiasMsg(""); }} className="h-9 w-20 text-sm rounded-lg border-[#e8eaed] tabular-nums" />
