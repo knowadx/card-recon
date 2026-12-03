@@ -170,3 +170,9 @@
     @apply font-sans;
   }
 }
+/* Celular (dono, 2026-12-03: "precisamos deixar responsivo. Muitas telas ficam quebradas no celular"): as telas que
+   ocupam "a altura da janela" (h-screen) passam a ocupar a altura que sobra embaixo da barra do ☰ — senão rolavam
+   duas vezes. No computador nada muda. */
+@media (max-width: 767.98px) {
+  main .h-screen { height: 100%; }
+}
