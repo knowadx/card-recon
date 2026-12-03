@@ -105,6 +105,13 @@ describe("GET /api/calendario", () => {
     expect(celula(g, s.companies.outro.id, "pdfs_meta")).toMatchObject({ aplica: true, feito: false, atrasado: true, detalhe: "1 sem PDF" });
   });
 
+  it("importação pela metade (uma conta só até o dia 15) = não feita, atrasada", async () => {
+    const wise = await prisma.account.create({ data: { companyId: s.companies.pixel.id, bank: "Wise", currency: "EUR", name: "Wise Pixel" } });
+    await prisma.importCoverage.create({ data: { accountId: wise.id, from: d("2026-10-01"), to: d("2026-11-16"), source: "arquivo" } });
+    loginAs(admin);
+    expect(celula(await grade(), s.companies.pixel.id, "importacao")).toMatchObject({ aplica: true, feito: false, atrasado: true, detalhe: "2 de 3 contas" });
+  });
+
   it("no próprio dia do vencimento ainda não é atrasado; no dia seguinte é", async () => {
     loginAs(admin);
     vi.setSystemTime(new Date("2026-12-07T23:00:00Z")); // categorizar vence dia 7
