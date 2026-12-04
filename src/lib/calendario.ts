@@ -16,13 +16,19 @@ import { ondeCobrancasDoMes } from "@/lib/cobrancasMeta";
  *    e passos manuais (comprovantes, enviar ao contador, os que o superadmin criar), marcados por um admin;
  *  - um passo só "aplica" onde faz sentido no mês (importar: empresa com conta em uso; códigos: com cobrança Meta na
  *    Revolut; PDFs: com cobrança Meta; categorizar: com lançamento; manuais: todas) — o resto é "—" e não atrasa;
- *  - atrasado = aplica, não está feito e hoje já passou do vencimento. Aviso só na tela + contador no menu.
+ *  - atrasado = aplica, não está feito e hoje (em Brasília) já passou do vencimento. Aviso só na tela + contador no menu.
  */
 export const INICIO_DO_CALENDARIO = "2026-11";
 export const PASSOS_AUTOMATICOS = ["importacao", "codigos_meta", "pdfs_meta", "categorizacao"] as const;
 export type PassoAutomatico = (typeof PASSOS_AUTOMATICOS)[number];
 
-const hojeIso = () => new Date().toISOString().slice(0, 10);
+/**
+ * O dia vira à meia-noite de BRASÍLIA (dono, 2026-12-03: "mudar já para meia-noite") — não à meia-noite UTC, que é
+ * 21h de Brasília. Vale pro "atrasado" e pra lista de meses. AAAA-MM-DD do instante `d` no horário de Brasília.
+ */
+const FUSO = "America/Sao_Paulo";
+const dataLocal = new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit" });
+export const diaEmBrasilia = (d = new Date()) => dataLocal.format(d);
 
 function mesSeguinte(m: string): string {
   const [y, mm] = m.split("-").map(Number);
@@ -38,7 +44,7 @@ export function vencimento(mes: string, dia: number): string {
 
 /** Meses com fechamento em andamento ou já vencido: do início do calendário até o mês ANTERIOR ao atual. */
 export function mesesDoCalendario(hoje = new Date()): string[] {
-  const atual = hoje.toISOString().slice(0, 7);
+  const atual = diaEmBrasilia(hoje).slice(0, 7);
   const out: string[] = [];
   for (let m = INICIO_DO_CALENDARIO; m < atual; m = mesSeguinte(m)) out.push(m);
   return out;
@@ -70,7 +76,7 @@ export async function calendario(user: AppUser, meses: string[]): Promise<MesDoC
     select: { stepId: true, companyId: true, month: true, createdAt: true, user: { select: { name: true, email: true } } },
   });
   const marcaDe = new Map(marcas.map((t) => [`${t.stepId}|${t.companyId}|${t.month}`, t]));
-  const hoje = hojeIso();
+  const hoje = diaEmBrasilia();
 
   const saida: MesDoCalendario[] = [];
   for (const mes of meses) {

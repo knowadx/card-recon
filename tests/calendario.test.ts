@@ -61,6 +61,8 @@ describe("datas do calendário", () => {
     expect(vencimento("2026-12", 15)).toBe("2027-01-15");
     expect(mesesDoCalendario(d("2026-11-20T12:00:00Z"))).toEqual([]);
     expect(mesesDoCalendario(d("2026-12-01T12:00:00Z"))).toEqual(["2026-11"]);
+    expect(mesesDoCalendario(d("2026-12-01T02:59:00Z"))).toEqual([]); // 30/11 23:59 em Brasília
+    expect(mesesDoCalendario(d("2026-12-01T03:00:00Z"))).toEqual(["2026-11"]); // 01/12 00:00 em Brasília
     expect(mesesDoCalendario(d("2027-02-10T12:00:00Z"))).toEqual(["2026-11", "2026-12", "2027-01"]);
   });
 });
@@ -112,11 +114,11 @@ describe("GET /api/calendario", () => {
     expect(celula(await grade(), s.companies.pixel.id, "importacao")).toMatchObject({ aplica: true, feito: false, atrasado: true, detalhe: "2 de 3 contas" });
   });
 
-  it("no próprio dia do vencimento ainda não é atrasado; no dia seguinte é", async () => {
+  it("no próprio dia do vencimento ainda não é atrasado; vira à meia-noite de BRASÍLIA (não às 21h = meia-noite UTC)", async () => {
     loginAs(admin);
-    vi.setSystemTime(new Date("2026-12-07T23:00:00Z")); // categorizar vence dia 7
+    vi.setSystemTime(new Date("2026-12-08T02:59:00Z")); // 07/12 23:59 em Brasília; categorizar vence dia 7
     expect(celula(await grade(), s.companies.pixel.id, "categorizacao")).toMatchObject({ feito: false, atrasado: false });
-    vi.setSystemTime(new Date("2026-12-08T00:30:00Z"));
+    vi.setSystemTime(new Date("2026-12-08T03:00:00Z")); // 08/12 00:00 em Brasília
     expect(celula(await grade(), s.companies.pixel.id, "categorizacao")).toMatchObject({ feito: false, atrasado: true });
   });
 
